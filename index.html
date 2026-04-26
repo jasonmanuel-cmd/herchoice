@@ -1,0 +1,1916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HerPlans — Discreet connections between consenting adults</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root{
+      --bg: #f2eee7;
+      --paper: #f6f2ec;
+      --paper-2: #fbf7f1;
+      --charcoal: #1e1a1c;
+      --charcoal-2: #2a2327;
+      --muted: rgba(30,26,28,.62);
+      --muted-2: rgba(30,26,28,.48);
+      --line: rgba(30,26,28,.18);
+      --line-2: rgba(30,26,28,.12);
+      --burgundy: #3a2330;
+      --burgundy-2: #4a2a39;
+      --gold: #c9a35a;
+      --gold-2: #b38a3f;
+      --shadow: 0 16px 40px rgba(16,12,14,.14);
+      --shadow-soft: 0 10px 24px rgba(16,12,14,.10);
+      --radius: 16px;
+      --radius-lg: 22px;
+      --radius-sm: 12px;
+      --max: 1120px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      color: var(--charcoal);
+      background:
+        radial-gradient(1200px 900px at 60% 20%, rgba(201,163,90,.12), transparent 55%),
+        radial-gradient(900px 700px at 15% 80%, rgba(58,35,48,.08), transparent 60%),
+        linear-gradient(180deg, var(--paper) 0%, var(--bg) 100%);
+      overflow-x:hidden;
+    }
+
+    /* subtle paper grain */
+    body:before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      opacity:.20;
+      mix-blend-mode:multiply;
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+      background-size: 260px 260px;
+    }
+
+    a{color:inherit}
+    .container{max-width:var(--max); margin:0 auto; padding: 0 22px;}
+    .top-rule, .bottom-rule{
+      height:1px; background: var(--line); width: 100%;
+    }
+
+    /* Legal banner */
+    .legal-banner{
+      position:sticky;
+      top:0;
+      z-index:30;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(180deg, rgba(251,247,241,.92), rgba(246,242,236,.78));
+      border-bottom:1px solid var(--line-2);
+    }
+    .legal-inner{
+      display:flex;
+      align-items:flex-start;
+      gap:14px;
+      padding: 12px 0;
+    }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      font-weight:700;
+      font-size:12px;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      color: var(--burgundy);
+      background: rgba(201,163,90,.12);
+      border: 1px solid rgba(201,163,90,.35);
+      padding: 7px 10px;
+      border-radius: 999px;
+      flex: 0 0 auto;
+      margin-top:1px;
+      box-shadow: 0 6px 18px rgba(179,138,63,.10);
+    }
+    .badge i{color: var(--gold-2)}
+    .legal-text{
+      font-size: 12.5px;
+      line-height: 1.35;
+      color: var(--muted);
+      flex: 1;
+    }
+    .legal-text strong{color: var(--charcoal); font-weight:600}
+    .legal-actions{
+      display:flex;
+      gap:10px;
+      flex: 0 0 auto;
+      align-items:center;
+      margin-left:auto;
+    }
+
+    .btn{
+      border: 1px solid var(--line);
+      background: rgba(251,247,241,.65);
+      color: var(--charcoal);
+      border-radius: 999px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor:pointer;
+      transition: transform .12s ease, background .15s ease, border-color .15s ease, box-shadow .2s ease;
+      box-shadow: 0 6px 14px rgba(16,12,14,.07);
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      white-space:nowrap;
+    }
+    .btn:hover{
+      transform: translateY(-1px);
+      background: rgba(251,247,241,.95);
+      border-color: rgba(58,35,48,.24);
+      box-shadow: 0 10px 20px rgba(16,12,14,.10);
+    }
+    .btn:active{transform: translateY(0px)}
+    .btn-primary{
+      background: linear-gradient(180deg, rgba(58,35,48,.95), rgba(42,31,38,.95));
+      color: #fbf7f1;
+      border-color: rgba(201,163,90,.35);
+      box-shadow: 0 10px 24px rgba(58,35,48,.18);
+    }
+    .btn-primary:hover{
+      background: linear-gradient(180deg, rgba(74,42,57,.98), rgba(42,31,38,.98));
+      border-color: rgba(201,163,90,.55);
+      box-shadow: 0 14px 28px rgba(58,35,48,.22);
+    }
+    .btn-ghost{
+      background: transparent;
+      box-shadow:none;
+    }
+    .btn-ghost:hover{
+      background: rgba(58,35,48,.06);
+      box-shadow:none;
+    }
+
+    /* Header */
+    header{
+      padding: 16px 0 0;
+    }
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding: 14px 0 18px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      min-width: 220px;
+    }
+    .mark{
+      width:44px; height:44px;
+      border-radius: 14px;
+      background: radial-gradient(28px 28px at 30% 35%, rgba(201,163,90,.65), rgba(201,163,90,.08)),
+                  linear-gradient(145deg, rgba(58,35,48,.98), rgba(30,26,28,.98));
+      box-shadow: 0 18px 30px rgba(58,35,48,.22);
+      position:relative;
+      border: 1px solid rgba(201,163,90,.28);
+      overflow:hidden;
+    }
+    .mark:before, .mark:after{
+      content:"";
+      position:absolute;
+      inset:9px 12px;
+      border: 2px solid rgba(251,247,241,.78);
+      border-left-color: transparent;
+      border-top-color: transparent;
+      border-radius: 14px 14px 12px 12px;
+      transform: rotate(45deg);
+      opacity:.9;
+    }
+    .mark:after{
+      inset:12px 9px;
+      transform: rotate(225deg);
+      opacity:.65;
+      border-color: rgba(201,163,90,.9);
+      border-left-color: transparent;
+      border-top-color: transparent;
+    }
+    .brand-title{
+      display:flex;
+      flex-direction:column;
+      gap:2px;
+      line-height:1.1;
+    }
+    .brand-title .name{
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 700;
+      letter-spacing: .01em;
+      font-size: 22px;
+      color: var(--burgundy);
+    }
+    .brand-title .tag{
+      font-size: 12.5px;
+      color: var(--muted);
+      max-width: 380px;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+    nav .links{
+      display:flex;
+      align-items:center;
+      gap:18px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+    .navlink{
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration:none;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: all .15s ease;
+    }
+    .navlink:hover{
+      color: var(--charcoal);
+      background: rgba(58,35,48,.06);
+      border-color: rgba(58,35,48,.12);
+    }
+    .navright{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      min-width: 320px;
+      justify-content:flex-end;
+    }
+    .search{
+      position:relative;
+      width: 280px;
+      max-width: 40vw;
+    }
+    .search input{
+      width:100%;
+      border-radius: 999px;
+      border:1px solid var(--line-2);
+      background: rgba(251,247,241,.7);
+      padding: 10px 36px 10px 38px;
+      font-size: 13px;
+      outline:none;
+      transition: border-color .15s ease, box-shadow .2s ease, background .15s ease;
+    }
+    .search input:focus{
+      background: rgba(251,247,241,.95);
+      border-color: rgba(201,163,90,.50);
+      box-shadow: 0 12px 24px rgba(201,163,90,.12);
+    }
+    .search i{
+      position:absolute;
+      left:14px; top:50%;
+      transform: translateY(-50%);
+      font-size: 13px;
+      color: rgba(58,35,48,.55);
+    }
+    .kbd{
+      position:absolute;
+      right:12px; top:50%;
+      transform: translateY(-50%);
+      font-size: 11px;
+      letter-spacing:.08em;
+      color: rgba(30,26,28,.45);
+      border:1px solid rgba(30,26,28,.18);
+      border-bottom-color: rgba(30,26,28,.26);
+      border-radius: 8px;
+      padding: 2px 6px;
+      background: rgba(251,247,241,.8);
+    }
+
+    /* Hero */
+    .hero{
+      padding: 26px 0 8px;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 18px;
+      align-items:stretch;
+    }
+    .hero-card{
+      border-radius: var(--radius-lg);
+      background: linear-gradient(180deg, rgba(251,247,241,.75), rgba(246,242,236,.65));
+      border: 1px solid var(--line-2);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      position:relative;
+      overflow:hidden;
+    }
+    .hero-card:before{
+      content:"";
+      position:absolute;
+      inset:-120px -120px auto auto;
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle at 30% 30%, rgba(201,163,90,.25), transparent 55%),
+                  radial-gradient(circle at 70% 70%, rgba(58,35,48,.16), transparent 55%);
+      border-radius: 999px;
+      filter: blur(0px);
+      opacity:.9;
+    }
+    .hero h1{
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 44px;
+      letter-spacing: .01em;
+      line-height: 1.05;
+      margin: 4px 0 10px;
+      color: var(--burgundy);
+      position:relative;
+    }
+    .hero p{
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.55;
+      position:relative;
+      max-width: 60ch;
+    }
+    .pill-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin: 14px 0 18px;
+      position:relative;
+    }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      border-radius: 999px;
+      padding: 8px 10px;
+      border: 1px solid rgba(58,35,48,.14);
+      background: rgba(251,247,241,.55);
+      color: rgba(30,26,28,.72);
+      font-size: 12.5px;
+      box-shadow: 0 10px 18px rgba(16,12,14,.06);
+      user-select:none;
+    }
+    .pill i{color: rgba(201,163,90,.95)}
+    .hero-actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      position:relative;
+    }
+
+    .side-card{
+      border-radius: var(--radius-lg);
+      background: linear-gradient(180deg, rgba(30,26,28,.96), rgba(30,26,28,.92));
+      border: 1px solid rgba(201,163,90,.20);
+      box-shadow: 0 18px 44px rgba(30,26,28,.18);
+      padding: 18px;
+      color: rgba(251,247,241,.92);
+      position:relative;
+      overflow:hidden;
+    }
+    .side-card:before{
+      content:"";
+      position:absolute;
+      inset:-140px -120px auto auto;
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle at 30% 30%, rgba(201,163,90,.32), transparent 58%),
+                  radial-gradient(circle at 70% 70%, rgba(201,163,90,.12), transparent 56%);
+      border-radius: 999px;
+      opacity:.85;
+    }
+    .side-head{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:12px;
+      position:relative;
+    }
+    .side-title{
+      font-weight: 700;
+      letter-spacing:.02em;
+      margin:0;
+      color: #fbf7f1;
+      font-size: 14px;
+    }
+    .side-sub{
+      margin:4px 0 0;
+      color: rgba(251,247,241,.72);
+      font-size: 12.5px;
+      line-height:1.45;
+    }
+    .side-list{
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      display:grid;
+      gap:10px;
+      position:relative;
+    }
+    .side-item{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      padding: 10px 10px;
+      border-radius: 14px;
+      border: 1px solid rgba(251,247,241,.10);
+      background: rgba(251,247,241,.06);
+    }
+    .side-item i{
+      color: rgba(201,163,90,.95);
+      margin-top: 2px;
+      width: 16px;
+      text-align:center;
+    }
+    .side-item .t{
+      font-size: 12.5px;
+      line-height: 1.35;
+      color: rgba(251,247,241,.82);
+    }
+    .side-item .t strong{color:#fff; font-weight:700}
+
+    /* Main layout */
+    main{
+      padding: 14px 0 42px;
+    }
+    .section{
+      margin-top: 18px;
+    }
+    .section-head{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom: 12px;
+    }
+    .section-head h2{
+      margin:0;
+      font-size: 14px;
+      letter-spacing:.12em;
+      text-transform: uppercase;
+      color: rgba(58,35,48,.78);
+      font-weight: 800;
+    }
+    .section-head .hint{
+      margin:0;
+      color: var(--muted);
+      font-size: 13px;
+      max-width: 60ch;
+      line-height:1.4;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 14px;
+    }
+    .card{
+      border-radius: var(--radius);
+      border: 1px solid var(--line-2);
+      background: rgba(251,247,241,.70);
+      box-shadow: var(--shadow-soft);
+      overflow:hidden;
+      transition: transform .14s ease, box-shadow .2s ease, border-color .15s ease, background .15s ease;
+      position:relative;
+    }
+    .card:hover{
+      transform: translateY(-2px);
+      border-color: rgba(201,163,90,.45);
+      box-shadow: 0 18px 44px rgba(16,12,14,.14);
+      background: rgba(251,247,241,.92);
+    }
+    .card-top{
+      padding: 14px 14px 0;
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .avatar{
+      width: 44px; height: 44px;
+      border-radius: 14px;
+      background:
+        radial-gradient(16px 16px at 30% 30%, rgba(201,163,90,.55), transparent 55%),
+        linear-gradient(135deg, rgba(58,35,48,.88), rgba(30,26,28,.92));
+      border: 1px solid rgba(201,163,90,.25);
+      box-shadow: 0 14px 24px rgba(58,35,48,.16);
+      position:relative;
+      overflow:hidden;
+      flex:0 0 auto;
+    }
+    .avatar:after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        radial-gradient(22px 22px at 70% 20%, rgba(251,247,241,.20), transparent 55%),
+        radial-gradient(18px 18px at 20% 80%, rgba(201,163,90,.18), transparent 55%);
+    }
+    .who{
+      flex: 1;
+      min-width: 0;
+      padding-top:1px;
+    }
+    .who .row{
+      display:flex;
+      gap:8px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+    .handle{
+      font-weight: 800;
+      color: var(--charcoal);
+      font-size: 14px;
+      letter-spacing:.01em;
+    }
+    .verified{
+      font-size: 11px;
+      color: rgba(58,35,48,.92);
+      background: rgba(201,163,90,.18);
+      border: 1px solid rgba(201,163,90,.35);
+      padding: 3px 7px;
+      border-radius: 999px;
+      font-weight:700;
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+    }
+    .verified i{color: rgba(201,163,90,.95)}
+    .meta{
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 12.5px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px 12px;
+    }
+    .meta span{
+      display:inline-flex;
+      align-items:center;
+      gap:7px;
+      white-space:nowrap;
+    }
+    .meta i{color: rgba(58,35,48,.55)}
+    .card-body{
+      padding: 10px 14px 12px;
+      border-top: 1px solid rgba(30,26,28,.06);
+      margin-top: 12px;
+    }
+    .bio{
+      margin: 0 0 10px;
+      color: rgba(30,26,28,.72);
+      font-size: 13px;
+      line-height:1.5;
+    }
+    .chips{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-bottom: 12px;
+    }
+    .chip{
+      font-size: 12px;
+      color: rgba(30,26,28,.72);
+      background: rgba(58,35,48,.06);
+      border: 1px solid rgba(58,35,48,.10);
+      border-radius: 999px;
+      padding: 6px 9px;
+      user-select:none;
+    }
+    .card-actions{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .small{
+      padding: 9px 11px;
+      font-size: 12.5px;
+    }
+    .muted-link{
+      font-size: 12.5px;
+      color: rgba(30,26,28,.62);
+      text-decoration:none;
+      border-bottom: 1px dashed rgba(30,26,28,.28);
+      padding-bottom:2px;
+      transition: color .15s ease, border-color .15s ease;
+    }
+    .muted-link:hover{
+      color: rgba(58,35,48,.95);
+      border-color: rgba(201,163,90,.65);
+    }
+
+    /* Governance strip */
+    .govern{
+      margin-top: 18px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--line-2);
+      background: linear-gradient(180deg, rgba(251,247,241,.70), rgba(246,242,236,.60));
+      box-shadow: var(--shadow-soft);
+      padding: 14px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      flex-wrap:wrap;
+    }
+    .govern .left{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-width: 260px;
+    }
+    .shield{
+      width: 40px; height: 40px;
+      border-radius: 14px;
+      background: rgba(201,163,90,.14);
+      border: 1px solid rgba(201,163,90,.35);
+      display:grid;
+      place-items:center;
+      color: rgba(58,35,48,.95);
+      box-shadow: 0 12px 24px rgba(201,163,90,.12);
+    }
+    .govern h3{
+      margin:0;
+      font-size: 14px;
+      letter-spacing:.02em;
+      color: var(--charcoal);
+    }
+    .govern p{
+      margin:3px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height:1.35;
+    }
+    .govern .links{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-left:auto;
+    }
+
+    footer{
+      padding: 24px 0 28px;
+      color: rgba(30,26,28,.55);
+      font-size: 12px;
+    }
+    .footer-row{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+      border-top: 1px solid var(--line-2);
+      padding-top: 14px;
+    }
+    .footer-left{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .tiny-rule{
+      width: 1px; height: 12px; background: rgba(30,26,28,.25);
+      opacity:.6;
+    }
+
+    /* Age Gate Modal */
+    .modal{
+      position:fixed;
+      inset:0;
+      display:none;
+      place-items:center;
+      z-index:100;
+      padding: 22px;
+      background: rgba(30,26,28,.62);
+      backdrop-filter: blur(10px);
+    }
+    .modal.show{display:grid}
+    .dialog{
+      width: min(920px, 100%);
+      border-radius: 26px;
+      background: linear-gradient(180deg, rgba(251,247,241,.92), rgba(246,242,236,.86));
+      border: 1px solid rgba(201,163,90,.30);
+      box-shadow: 0 28px 80px rgba(0,0,0,.35);
+      overflow:hidden;
+      position:relative;
+    }
+    .dialog:before{
+      content:"";
+      position:absolute;
+      inset:-120px auto auto -120px;
+      width: 280px;
+      height: 280px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, rgba(201,163,90,.28), transparent 60%),
+                  radial-gradient(circle at 70% 70%, rgba(58,35,48,.18), transparent 60%);
+      opacity:.95;
+    }
+    .dialog-grid{
+      display:grid;
+      grid-template-columns: 1.05fr .95fr;
+    }
+    .dialog-left{
+      padding: 22px 22px 20px;
+      position:relative;
+    }
+    .dialog-right{
+      padding: 22px;
+      background: linear-gradient(180deg, rgba(30,26,28,.96), rgba(30,26,28,.92));
+      color: rgba(251,247,241,.92);
+      border-left: 1px solid rgba(201,163,90,.18);
+      position:relative;
+    }
+    .dialog-brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .dialog-brand .name{
+      font-family: "Playfair Display", Georgia, serif;
+      color: var(--burgundy);
+      font-weight: 700;
+      font-size: 26px;
+      letter-spacing:.01em;
+    }
+    .dialog-brand .tag{
+      margin-top:3px;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+    .dialog h2{
+      margin: 14px 0 8px;
+      font-size: 20px;
+      letter-spacing: .01em;
+      color: var(--charcoal);
+    }
+    .dialog p{
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.55;
+      max-width: 62ch;
+    }
+    .legal-box{
+      border-radius: 16px;
+      border: 1px solid rgba(30,26,28,.10);
+      background: rgba(251,247,241,.65);
+      padding: 12px;
+    }
+    .checklist{
+      list-style:none;
+      padding:0; margin: 10px 0 0;
+      display:grid; gap:8px;
+    }
+    .checklist li{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      color: rgba(30,26,28,.72);
+      font-size: 13px;
+      line-height: 1.35;
+    }
+    .checklist i{
+      color: rgba(201,163,90,.95);
+      margin-top: 2px;
+    }
+    .dialog-right h3{
+      margin:0 0 6px;
+      font-size: 14px;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+      color: rgba(201,163,90,.92);
+    }
+    .dialog-right p{
+      color: rgba(251,247,241,.72);
+      margin: 0 0 12px;
+      font-size: 13px;
+    }
+    .field{
+      display:grid;
+      gap:8px;
+      margin: 10px 0 12px;
+    }
+    label{
+      font-size: 12.5px;
+      color: rgba(251,247,241,.78);
+    }
+    select, .dialog-right input[type="checkbox"]{
+      accent-color: var(--gold);
+    }
+    .select{
+      width:100%;
+      border-radius: 14px;
+      border: 1px solid rgba(251,247,241,.16);
+      background: rgba(251,247,241,.06);
+      color: rgba(251,247,241,.92);
+      padding: 11px 12px;
+      outline:none;
+      font-size: 13px;
+    }
+    .row2{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      margin-top: 10px;
+    }
+    .fine{
+      font-size: 12px;
+      color: rgba(251,247,241,.62);
+      line-height:1.35;
+    }
+    .dialog-actions{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      justify-content:flex-end;
+      flex-wrap:wrap;
+      margin-top: 12px;
+    }
+
+    /* Contact request modal */
+    .drawer{
+      position:fixed;
+      inset:0;
+      display:none;
+      z-index:110;
+      background: rgba(30,26,28,.62);
+      backdrop-filter: blur(10px);
+      padding: 22px;
+      align-items:center;
+      justify-content:center;
+    }
+    .drawer.show{display:flex}
+    .sheet{
+      width: min(760px, 100%);
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(251,247,241,.94), rgba(246,242,236,.86));
+      border: 1px solid rgba(201,163,90,.30);
+      box-shadow: 0 28px 80px rgba(0,0,0,.35);
+      overflow:hidden;
+    }
+    .sheet-head{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(30,26,28,.10);
+      background: rgba(251,247,241,.70);
+    }
+    .sheet-title{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      min-width:0;
+    }
+    .sheet-title strong{
+      font-size: 14px;
+      letter-spacing:.02em;
+    }
+    .close{
+      border: 1px solid rgba(30,26,28,.14);
+      background: rgba(251,247,241,.7);
+      width: 38px; height: 38px;
+      border-radius: 12px;
+      display:grid;
+      place-items:center;
+      cursor:pointer;
+      transition: transform .12s ease, background .15s ease;
+    }
+    .close:hover{transform: translateY(-1px); background: rgba(251,247,241,.95)}
+    .sheet-body{
+      padding: 16px;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .panel{
+      border-radius: 16px;
+      border: 1px solid rgba(30,26,28,.10);
+      background: rgba(251,247,241,.70);
+      padding: 12px;
+    }
+    .panel h4{
+      margin:0 0 6px;
+      font-size: 12.5px;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+      color: rgba(58,35,48,.82);
+    }
+    .panel p{
+      margin:0 0 10px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height:1.5;
+    }
+    .input, textarea{
+      width:100%;
+      border-radius: 14px;
+      border: 1px solid rgba(30,26,28,.14);
+      background: rgba(251,247,241,.95);
+      padding: 11px 12px;
+      outline:none;
+      font-size: 13px;
+      transition: box-shadow .2s ease, border-color .15s ease;
+    }
+    textarea{min-height: 110px; resize: vertical;}
+    .input:focus, textarea:focus{
+      border-color: rgba(201,163,90,.55);
+      box-shadow: 0 16px 28px rgba(201,163,90,.12);
+    }
+    .sheet-foot{
+      padding: 14px 16px;
+      border-top: 1px solid rgba(30,26,28,.10);
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      flex-wrap:wrap;
+      background: rgba(251,247,241,.72);
+    }
+    .note{
+      font-size: 12.5px;
+      color: rgba(30,26,28,.62);
+      max-width: 60ch;
+      line-height:1.35;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero-grid{grid-template-columns: 1fr; }
+      .nav{flex-wrap:wrap}
+      .navright{min-width: 0; width:100%; justify-content:space-between}
+      .search{width: 100%; max-width: none; flex:1}
+      .grid{grid-template-columns: 1fr 1fr;}
+      .dialog-grid{grid-template-columns: 1fr;}
+      .dialog-right{border-left:none; border-top: 1px solid rgba(201,163,90,.18);}
+      .sheet-body{grid-template-columns: 1fr;}
+    }
+    @media (max-width: 560px){
+      .brand-title .tag{display:none}
+      .hero h1{font-size: 36px;}
+      .grid{grid-template-columns: 1fr;}
+      .legal-actions{flex-wrap:wrap; justify-content:flex-end}
+      .btn{padding: 9px 10px}
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      *{transition:none !important; scroll-behavior:auto !important}
+    }
+  </style>
+</head>
+<body>
+  <div class="legal-banner" role="region" aria-label="Legal disclaimer">
+    <div class="container">
+      <div class="legal-inner">
+        <div class="badge"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Compliance-first</div>
+        <div class="legal-text">
+          <strong>Adult-only (18+)</strong>. HerPlans is a directory for <strong>discreet connections between consenting adults</strong>. No explicit imagery. No illegal activity. We enforce reporting, moderation, and law‑enforcement contact pathways.
+        </div>
+        <div class="legal-actions">
+          <button class="btn btn-ghost" id="openAgeGate2" type="button" aria-label="Review age and compliance requirements">
+            <i class="fa-regular fa-circle-question" aria-hidden="true"></i> Safety & Rules
+          </button>
+          <a class="btn btn-primary" href="#directory" aria-label="Browse directory">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Browse Directory
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="container">
+      <div class="top-rule"></div>
+      <div class="nav" aria-label="Primary navigation">
+        <div class="brand" aria-label="HerPlans brand">
+          <div class="mark" aria-hidden="true"></div>
+          <div class="brand-title">
+            <div class="name">HerPlans</div>
+            <div class="tag">Discreet connections between consenting adults</div>
+          </div>
+        </div>
+
+        <nav class="links" aria-label="Site links">
+          <a class="navlink" href="#lawful">Lawful Use</a>
+          <a class="navlink" href="#directory">Directory</a>
+          <a class="navlink" href="#reporting">Report / Help</a>
+          <a class="navlink" href="#governance">Governance</a>
+        </nav>
+
+        <div class="navright">
+          <div class="search" role="search">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <input id="searchInput" type="search" placeholder="Search by city, intent, or verification…" aria-label="Search directory">
+            <span class="kbd" aria-hidden="true">Ctrl K</span>
+          </div>
+          <button class="btn" id="openAgeGate" type="button">
+            <i class="fa-solid fa-user-shield" aria-hidden="true"></i> Age Gate
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="lawful">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-card">
+          <h1>Premium. Discreet. Compliance‑first.</h1>
+          <p>
+            HerPlans is designed to feel <strong>professional rather than provocative</strong>: a modern editorial layout, premium dark charcoal + deep burgundy palette, and clear governance.
+            Profiles show <strong>limited, non‑explicit details</strong>. Contact is handled via a <strong>masked request flow</strong>.
+          </p>
+
+          <div class="pill-row" aria-label="Key safeguards">
+            <div class="pill"><i class="fa-solid fa-id-card-clip" aria-hidden="true"></i> Age gate & consent framing</div>
+            <div class="pill"><i class="fa-solid fa-eye-slash" aria-hidden="true"></i> No explicit photos or nudity</div>
+            <div class="pill"><i class="fa-solid fa-lock" aria-hidden="true"></i> Masked contact requests</div>
+            <div class="pill"><i class="fa-solid fa-flag" aria-hidden="true"></i> Reporting & moderation</div>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#directory"><i class="fa-solid fa-compass" aria-hidden="true"></i> Explore directory</a>
+            <a class="btn" href="#governance"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> Terms & policies</a>
+            <a class="btn btn-ghost" href="#reporting"><i class="fa-solid fa-flag" aria-hidden="true"></i> Report a concern</a>
+          </div>
+        </div>
+
+        <aside class="side-card" aria-label="Lawful-use guidance">
+          <div class="side-head">
+            <div>
+              <p class="side-title">Lawful-use messaging</p>
+              <p class="side-sub">A secure, cautious experience for consenting adults. We do not facilitate illegal services.</p>
+            </div>
+            <div class="badge" style="background: rgba(251,247,241,.08); border-color: rgba(201,163,90,.30); color: rgba(251,247,241,.92);">
+              <i class="fa-solid fa-gavel" aria-hidden="true"></i> Governance
+            </div>
+          </div>
+
+          <ul class="side-list">
+            <li class="side-item">
+              <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+              <div class="t"><strong>Consent-first:</strong> Adults only. No coercion, trafficking, or exploitation.</div>
+            </li>
+            <li class="side-item">
+              <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+              <div class="t"><strong>Non-explicit directory:</strong> No nudity/sex acts. Profiles are editorial & minimal.</div>
+            </li>
+            <li class="side-item">
+              <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+              <div class="t"><strong>Moderation & reporting:</strong> Fast takedowns for policy violations.</div>
+            </li>
+            <li class="side-item">
+              <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+              <div class="t"><strong>Law enforcement:</strong> Dedicated contact channel & preservation requests.</div>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <div class="container">
+      <div class="section" id="directory">
+        <div class="section-head">
+          <div>
+            <h2>Directory</h2>
+            <p class="hint">Profile cards intentionally show limited, non-explicit information. Use masked requests to connect.</p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end;">
+            <button class="btn" id="filterBtn" type="button"><i class="fa-solid fa-sliders" aria-hidden="true"></i> Filters</button>
+            <button class="btn" id="clearBtn" type="button"><i class="fa-solid fa-eraser" aria-hidden="true"></i> Clear</button>
+          </div>
+        </div>
+
+        <div class="grid" id="cards" aria-label="Profile cards">
+          <!-- Cards injected by JS for search/filter demo -->
+        </div>
+      </div>
+
+      <div class="section" id="reporting">
+        <div class="section-head">
+          <div>
+            <h2>Report / Help</h2>
+            <p class="hint">If you suspect illegal activity, exploitation, or non-consensual content, report immediately. We prioritize safety and compliance.</p>
+          </div>
+          <a class="btn btn-primary" href="#governance" aria-label="View governance pages">
+            <i class="fa-solid fa-shield-heart" aria-hidden="true"></i> Governance hub
+          </a>
+        </div>
+
+        <div class="govern">
+          <div class="left">
+            <div class="shield" aria-hidden="true"><i class="fa-solid fa-flag"></i></div>
+            <div>
+              <h3>Fast reporting + moderation</h3>
+              <p>We provide reporting, review, and enforcement. Repeat violations lead to removal and, when applicable, escalation.</p>
+            </div>
+          </div>
+          <div class="links">
+            <button class="btn" type="button" id="openReport"><i class="fa-solid fa-flag" aria-hidden="true"></i> File a report</button>
+            <button class="btn" type="button" id="openLE"><i class="fa-solid fa-building-shield" aria-hidden="true"></i> Law‑enforcement contact</button>
+            <a class="btn" href="#governance"><i class="fa-solid fa-book" aria-hidden="true"></i> Read policies</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="section" id="governance">
+        <div class="section-head">
+          <div>
+            <h2>Governance</h2>
+            <p class="hint">Dedicated pages support a legally cautious, trustworthy platform: Terms, Privacy, reporting, moderation standards, and law-enforcement contact.</p>
+          </div>
+        </div>
+
+        <div class="grid" aria-label="Governance pages">
+          <div class="card">
+            <div class="card-top">
+              <div class="avatar" aria-hidden="true"></div>
+              <div class="who">
+                <div class="row">
+                  <div class="handle">Terms of Service</div>
+                  <span class="verified"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> Policy</span>
+                </div>
+                <div class="meta">
+                  <span><i class="fa-regular fa-file-lines" aria-hidden="true"></i> Lawful-use rules</span>
+                  <span><i class="fa-regular fa-circle-check" aria-hidden="true"></i> Enforcement</span>
+                </div>
+              </div>
+            </div>
+            <div class="card-body">
+              <p class="bio">Clear restrictions: adults only, no explicit content, no illegal activity, no exploitation. Account actions and appeals described.</p>
+              <div class="card-actions">
+                <a class="btn small btn-primary" href="javascript:void(0)" data-page="terms"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i> Open</a>
+                <a class="muted-link" href="javascript:void(0)" data-page="terms">Summary</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-top">
+              <div class="avatar" aria-hidden="true"></div>
+              <div class="who">
+                <div class="row">
+                  <div class="handle">Privacy Policy</div>
+                  <span class="verified"><i class="fa-solid fa-lock" aria-hidden="true"></i> Policy</span>
+                </div>
+                <div class="meta">
+                  <span><i class="fa-regular fa-eye-slash" aria-hidden="true"></i> Data minimization</span>
+                  <span><i class="fa-regular fa-clock" aria-hidden="true"></i> Retention</span>
+                </div>
+              </div>
+            </div>
+            <div class="card-body">
+              <p class="bio">Designed for discretion: limited profile fields, masked requests, and clear pathways for access/deletion where applicable.</p>
+              <div class="card-actions">
+                <a class="btn small btn-primary" href="javascript:void(0)" data-page="privacy"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i> Open</a>
+                <a class="muted-link" href="javascript:void(0)" data-page="privacy">Summary</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-top">
+              <div class="avatar" aria-hidden="true"></div>
+              <div class="who">
+                <div class="row">
+                  <div class="handle">Moderation Standards</div>
+                  <span class="verified"><i class="fa-solid fa-user-shield" aria-hidden="true"></i> Safety</span>
+                </div>
+                <div class="meta">
+                  <span><i class="fa-regular fa-flag" aria-hidden="true"></i> Takedowns</span>
+                  <span><i class="fa-regular fa-circle-xmark" aria-hidden="true"></i> Prohibited content</span>
+                </div>
+              </div>
+            </div>
+            <div class="card-body">
+              <p class="bio">What we allow vs. remove. Reporting flow, review timelines, and repeat-violation consequences.</p>
+              <div class="card-actions">
+                <a class="btn small btn-primary" href="javascript:void(0)" data-page="moderation"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i> Open</a>
+                <a class="muted-link" href="javascript:void(0)" data-page="moderation">Summary</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="bottom-rule"></div>
+        <div class="footer-row">
+          <div class="footer-left">
+            <span style="letter-spacing:.12em; text-transform:uppercase;">HERPLANS</span>
+            <span class="tiny-rule" aria-hidden="true"></span>
+            <span>Brand & compliance-first directory concept</span>
+            <span class="tiny-rule" aria-hidden="true"></span>
+            <span>Adult-only (18+)</span>
+          </div>
+          <div>
+            <a class="muted-link" href="javascript:void(0)" id="openAgeGate3">Review age gate</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <!-- AGE GATE MODAL -->
+  <div class="modal" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="ageGateTitle">
+    <div class="dialog">
+      <div class="dialog-grid">
+        <div class="dialog-left">
+          <div class="dialog-brand">
+            <div class="mark" aria-hidden="true" style="width:40px;height:40px;border-radius:14px;"></div>
+            <div>
+              <div class="dialog-brand name" style="display:none"></div>
+              <div class="name">HerPlans</div>
+              <div class="tag">Discreet connections between consenting adults</div>
+            </div>
+          </div>
+
+          <h2 id="ageGateTitle">Confirm you’re an adult & agree to lawful use</h2>
+          <p>
+            This site is intended for <strong>consenting adults (18+)</strong> and is built with a <strong>compliance-first</strong> approach.
+            You must not use HerPlans for illegal activity, exploitation, or explicit content.
+          </p>
+
+          <div class="legal-box" aria-label="Compliance checklist">
+            <ul class="checklist">
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> I am at least 18 years old (or the legal adult age in my jurisdiction).</li>
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> I will engage only in lawful, consensual interactions.</li>
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> I understand profiles contain limited, non-explicit information.</li>
+              <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> I will report suspected illegal or exploitative behavior.</li>
+            </ul>
+          </div>
+
+          <p style="margin-top:12px; font-size:12.5px; color: rgba(30,26,28,.58);">
+            Tip: Use the governance pages for Terms, Privacy, reporting and law-enforcement contact. This demo UI does not collect identity verification.
+          </p>
+        </div>
+
+        <div class="dialog-right" aria-label="Age confirmation form">
+          <h3>Age Gate</h3>
+          <p>Choose your jurisdiction and confirm consent-first lawful use to continue.</p>
+
+          <div class="field">
+            <label for="jurisdiction">Jurisdiction</label>
+            <select id="jurisdiction" class="select" aria-label="Select jurisdiction">
+              <option value="us">United States</option>
+              <option value="uk">United Kingdom</option>
+              <option value="ca">Canada</option>
+              <option value="eu">European Union</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label style="display:flex; gap:10px; align-items:flex-start;">
+              <input type="checkbox" id="adultCheck" />
+              <span>I confirm I am 18+ (or legal adult age) and I agree to the Terms, Privacy, and moderation standards.</span>
+            </label>
+          </div>
+
+          <div class="row2">
+            <div class="fine">
+              <strong style="color:#fff;">Not allowed:</strong> nudity/sex acts, minors, trafficking/exploitation, illegal services, non-consensual content.
+            </div>
+          </div>
+
+          <div class="dialog-actions">
+            <button class="btn btn-ghost" id="leaveBtn" type="button" aria-label="Leave site">
+              <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Leave
+            </button>
+            <button class="btn btn-primary" id="enterBtn" type="button" disabled>
+              <i class="fa-solid fa-check" aria-hidden="true"></i> Enter HerPlans
+            </button>
+          </div>
+
+          <p class="fine" style="margin-top:10px;">
+            By continuing you acknowledge this platform is a discreet directory for consenting adults and that violations may be removed and escalated.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT REQUEST SHEET -->
+  <div class="drawer" id="contactDrawer" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+    <div class="sheet">
+      <div class="sheet-head">
+        <div class="sheet-title">
+          <div class="shield" aria-hidden="true" style="width:36px;height:36px;border-radius:14px;"><i class="fa-solid fa-lock"></i></div>
+          <div style="min-width:0">
+            <div><strong id="contactTitle">Masked contact request</strong></div>
+            <div style="font-size:12.5px; color: rgba(30,26,28,.62); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="contactSub">Your message will be relayed without sharing your direct contact info.</div>
+          </div>
+        </div>
+        <button class="close" id="closeContact" type="button" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="sheet-body">
+        <div class="panel">
+          <h4>Request details</h4>
+          <p>Keep it respectful, consensual, and lawful. Don’t include explicit content or illegal proposals.</p>
+          <div class="field" style="margin:0 0 10px;">
+            <label for="alias" style="color: rgba(30,26,28,.72)">Your alias (not your real name)</label>
+            <input class="input" id="alias" placeholder="e.g., QuietTraveler" autocomplete="off" />
+          </div>
+          <div class="field" style="margin:0;">
+            <label for="message" style="color: rgba(30,26,28,.72)">Message</label>
+            <textarea id="message" placeholder="Write a short, professional note. Example: availability, general intent, and boundaries."></textarea>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h4>Privacy & safety</h4>
+          <p>Your direct contact information stays hidden. The recipient may accept or decline your request.</p>
+          <ul class="checklist" style="margin-top:8px;">
+            <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Limited profile details by design</li>
+            <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Reportable messages & enforcement</li>
+            <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> No explicit or illegal content</li>
+          </ul>
+          <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn" type="button" id="quickReport"><i class="fa-solid fa-flag" aria-hidden="true"></i> Report instead</button>
+            <button class="btn btn-ghost" type="button" id="viewPolicies"><i class="fa-solid fa-book" aria-hidden="true"></i> View policies</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet-foot">
+        <div class="note">
+          <strong>Masked flow:</strong> This demo simulates sending a request. In production, this would be reviewed and logged for compliance and safety.
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end;">
+          <button class="btn" type="button" id="cancelSend"><i class="fa-regular fa-circle-xmark" aria-hidden="true"></i> Cancel</button>
+          <button class="btn btn-primary" type="button" id="sendRequest"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Send request</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Report Sheet (reuses contact drawer style but simple) -->
+  <div class="drawer" id="reportDrawer" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
+    <div class="sheet">
+      <div class="sheet-head">
+        <div class="sheet-title">
+          <div class="shield" aria-hidden="true" style="width:36px;height:36px;border-radius:14px;"><i class="fa-solid fa-flag"></i></div>
+          <div style="min-width:0">
+            <div><strong id="reportTitle">File a report</strong></div>
+            <div style="font-size:12.5px; color: rgba(30,26,28,.62);" id="reportSub">Safety and compliance team review.</div>
+          </div>
+        </div>
+        <button class="close" id="closeReport" type="button" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="sheet-body">
+        <div class="panel">
+          <h4>What happened?</h4>
+          <p>Provide non-explicit details. If immediate danger exists, contact local emergency services.</p>
+          <div class="field" style="margin:0 0 10px;">
+            <label for="reportType" style="color: rgba(30,26,28,.72)">Category</label>
+            <select id="reportType" class="input" aria-label="Report category">
+              <option>Suspected illegal activity</option>
+              <option>Non-consensual behavior or coercion</option>
+              <option>Harassment or threats</option>
+              <option>Underage / minors</option>
+              <option>Explicit content</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field" style="margin:0;">
+            <label for="reportText" style="color: rgba(30,26,28,.72)">Details</label>
+            <textarea id="reportText" placeholder="Describe the issue, where it occurred, and any relevant IDs/links (if available)."></textarea>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h4>Law-enforcement contact</h4>
+          <p>For verified law-enforcement requests, we provide a dedicated channel for preservation requests and lawful process.</p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn" type="button" id="openLE2"><i class="fa-solid fa-building-shield" aria-hidden="true"></i> LE contact</button>
+            <button class="btn btn-ghost" type="button" id="openPolicies2"><i class="fa-solid fa-book" aria-hidden="true"></i> Policies</button>
+          </div>
+          <p style="margin-top:10px; font-size:12.5px; color: rgba(30,26,28,.62);">
+            Do not share sensitive personal info unless necessary.
+          </p>
+        </div>
+      </div>
+
+      <div class="sheet-foot">
+        <div class="note"><strong>Response:</strong> Reports are triaged; urgent safety issues are prioritized.</div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end;">
+          <button class="btn" type="button" id="cancelReport"><i class="fa-regular fa-circle-xmark" aria-hidden="true"></i> Cancel</button>
+          <button class="btn btn-primary" type="button" id="submitReport"><i class="fa-solid fa-check" aria-hidden="true"></i> Submit report</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Governance Modal -->
+  <div class="drawer" id="pageDrawer" role="dialog" aria-modal="true" aria-labelledby="pageTitle">
+    <div class="sheet">
+      <div class="sheet-head">
+        <div class="sheet-title">
+          <div class="shield" aria-hidden="true" style="width:36px;height:36px;border-radius:14px;"><i class="fa-solid fa-book"></i></div>
+          <div style="min-width:0">
+            <div><strong id="pageTitle">Governance</strong></div>
+            <div style="font-size:12.5px; color: rgba(30,26,28,.62);" id="pageSub">Dedicated policy pages.</div>
+          </div>
+        </div>
+        <button class="close" id="closePage" type="button" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="sheet-body" style="grid-template-columns: 1fr;">
+        <div class="panel" id="pageContent">
+          <!-- JS content -->
+        </div>
+      </div>
+
+      <div class="sheet-foot">
+        <div class="note">This is a UI mock for a compliance-first directory. Replace with real policy content and legal review for production.</div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end;">
+          <button class="btn" type="button" id="copyLink"><i class="fa-regular fa-copy" aria-hidden="true"></i> Copy link</button>
+          <button class="btn btn-primary" type="button" id="closePage2"><i class="fa-solid fa-check" aria-hidden="true"></i> Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Law Enforcement Modal -->
+  <div class="drawer" id="leDrawer" role="dialog" aria-modal="true" aria-labelledby="leTitle">
+    <div class="sheet">
+      <div class="sheet-head">
+        <div class="sheet-title">
+          <div class="shield" aria-hidden="true" style="width:36px;height:36px;border-radius:14px;"><i class="fa-solid fa-building-shield"></i></div>
+          <div style="min-width:0">
+            <div><strong id="leTitle">Law‑enforcement contact</strong></div>
+            <div style="font-size:12.5px; color: rgba(30,26,28,.62);">For lawful requests and preservation notices.</div>
+          </div>
+        </div>
+        <button class="close" id="closeLE" type="button" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="sheet-body">
+        <div class="panel">
+          <h4>How to reach us</h4>
+          <p>Use an official agency email domain. Include case number, jurisdiction, and scope of request.</p>
+          <div class="legal-box" style="background: rgba(251,247,241,.92); border-color: rgba(201,163,90,.28);">
+            <p style="margin:0; color: rgba(30,26,28,.70); font-size:13px; line-height:1.55;">
+              <strong>LE Email (demo):</strong> le@herplans.example<br>
+              <strong>Preservation (demo):</strong> preservation@herplans.example<br>
+              <strong>Abuse (demo):</strong> safety@herplans.example
+            </p>
+          </div>
+          <p style="margin-top:10px; font-size:12.5px; color: rgba(30,26,28,.62);">
+            This demo includes placeholder addresses only. Production must implement verified intake, authentication, and audit logs.
+          </p>
+        </div>
+
+        <div class="panel">
+          <h4>What we can provide</h4>
+          <p>Subject to valid legal process and applicable law.</p>
+          <ul class="checklist" style="margin-top:6px;">
+            <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Account identifiers and audit logs (as retained)</li>
+            <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Report and moderation history</li>
+            <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Preservation on receipt of valid notice</li>
+          </ul>
+          <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn" type="button" id="openPolicies3"><i class="fa-solid fa-book" aria-hidden="true"></i> Terms & privacy</button>
+            <button class="btn btn-ghost" type="button" id="openReport2"><i class="fa-solid fa-flag" aria-hidden="true"></i> File a report</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet-foot">
+        <div class="note"><strong>Reminder:</strong> If you believe a minor is involved or there is imminent harm, follow your emergency protocols.</div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end;">
+          <button class="btn btn-primary" type="button" id="closeLE2"><i class="fa-solid fa-check" aria-hidden="true"></i> Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const profiles = [
+      {
+        id: "HP-1028",
+        handle: "EditorialMuse",
+        verified: true,
+        city: "New York, NY",
+        intent: "Discreet companionship",
+        availability: "By request",
+        bio: "Minimal public details. Verified presence. Prefers respectful, consent-first communication and clear boundaries.",
+        chips: ["Non-explicit profile", "Masked requests", "Consent-first"],
+      },
+      {
+        id: "HP-2381",
+        handle: "QuietHarbor",
+        verified: true,
+        city: "Los Angeles, CA",
+        intent: "Private connection",
+        availability: "Limited",
+        bio: "Professional tone only. No explicit messages. Uses masked requests and declines illegal propositions.",
+        chips: ["Editorial-only", "Verified", "Safety-focused"],
+      },
+      {
+        id: "HP-4470",
+        handle: "CharcoalLily",
+        verified: false,
+        city: "Chicago, IL",
+        intent: "Discreet social",
+        availability: "Weekends",
+        bio: "Non-explicit listing with limited details. Will not respond to harassment, pressure, or boundary violations.",
+        chips: ["Non-explicit", "Boundaries", "Reportable chat"],
+      },
+      {
+        id: "HP-7742",
+        handle: "GoldenHour",
+        verified: true,
+        city: "Miami, FL",
+        intent: "Private meetups",
+        availability: "Screened",
+        bio: "Minimal profile by design. Clear communication and respectful conduct required. No illegal activity.",
+        chips: ["Screened", "Verified", "Consent-first"],
+      },
+      {
+        id: "HP-3199",
+        handle: "BurgundyInk",
+        verified: false,
+        city: "Austin, TX",
+        intent: "Discreet networking",
+        availability: "By request",
+        bio: "Modern editorial profile. Uses masked requests. Reports suspicious or exploitative messages.",
+        chips: ["Masked requests", "No explicit content", "Community safety"],
+      },
+      {
+        id: "HP-5607",
+        handle: "NightArchive",
+        verified: true,
+        city: "Seattle, WA",
+        intent: "Private connection",
+        availability: "Limited",
+        bio: "Premium, discreet presence. No explicit content. Prefers lawful-use aligned communication and mutual respect.",
+        chips: ["Verified", "Editorial tone", "Lawful-use"],
+      }
+    ];
+
+    const $ = (sel, root=document) => root.querySelector(sel);
+    const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
+
+    function escapeHtml(s){
+      return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+
+    function cardTemplate(p){
+      return `
+      <article class="card" data-handle="${escapeHtml(p.handle)}" data-city="${escapeHtml(p.city)}" data-intent="${escapeHtml(p.intent)}" data-verified="${p.verified ? '1':'0'}">
+        <div class="card-top">
+          <div class="avatar" aria-hidden="true"></div>
+          <div class="who">
+            <div class="row">
+              <div class="handle">${escapeHtml(p.handle)}</div>
+              ${p.verified ? `<span class="verified" title="Verification badge indicates additional checks (demo)."><i class="fa-solid fa-badge-check" aria-hidden="true"></i> Verified</span>` : ``}
+            </div>
+            <div class="meta">
+              <span title="Location"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> ${escapeHtml(p.city)}</span>
+              <span title="Intent"><i class="fa-solid fa-compass" aria-hidden="true"></i> ${escapeHtml(p.intent)}</span>
+              <span title="Availability"><i class="fa-regular fa-calendar" aria-hidden="true"></i> ${escapeHtml(p.availability)}</span>
+            </div>
+          </div>
+          <div style="text-align:right; color: rgba(30,26,28,.55); font-size:12px; padding-top:2px;">
+            <div style="font-weight:700; letter-spacing:.08em; text-transform:uppercase; color: rgba(58,35,48,.70);">ID</div>
+            <div style="margin-top:2px;">${escapeHtml(p.id)}</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="bio">${escapeHtml(p.bio)}</p>
+          <div class="chips" aria-label="Profile attributes">
+            ${p.chips.map(c => `<span class="chip">${escapeHtml(c)}</span>`).join('')}
+          </div>
+          <div class="card-actions">
+            <button class="btn small btn-primary request-btn" type="button" data-profile="${escapeHtml(p.handle)}">
+              <i class="fa-solid fa-lock" aria-hidden="true"></i> Request contact
+            </button>
+            <a class="muted-link" href="javascript:void(0)" data-page="moderation">How it works</a>
+          </div>
+        </div>
+      </article>`;
+    }
+
+    function renderCards(list){
+      const cards = $("#cards");
+      cards.innerHTML = list.map(cardTemplate).join("");
+      $$(".request-btn").forEach(btn => btn.addEventListener("click", () => openContact(btn.dataset.profile)));
+      $$('[data-page]').forEach(a => a.addEventListener("click", (e) => {
+        const page = e.currentTarget.getAttribute("data-page");
+        openPage(page);
+      }));
+    }
+
+    // Search
+    function applySearch(){
+      const q = ($("#searchInput").value || "").trim().toLowerCase();
+      const filtered = profiles.filter(p => {
+        const hay = `${p.handle} ${p.city} ${p.intent} ${p.availability} ${p.chips.join(" ")} ${p.id}`.toLowerCase();
+        return hay.includes(q);
+      });
+      renderCards(filtered);
+    }
+
+    // Filters (simple demo)
+    let filtersOn = false;
+    function toggleFilters(){
+      filtersOn = !filtersOn;
+      const btn = $("#filterBtn");
+      btn.innerHTML = filtersOn
+        ? `<i class="fa-solid fa-sliders" aria-hidden="true"></i> Filters: Verified`
+        : `<i class="fa-solid fa-sliders" aria-hidden="true"></i> Filters`;
+      if(filtersOn){
+        renderCards(profiles.filter(p => p.verified));
+      } else {
+        applySearch();
+      }
+    }
+    function clearAll(){
+      $("#searchInput").value = "";
+      filtersOn = false;
+      $("#filterBtn").innerHTML = `<i class="fa-solid fa-sliders" aria-hidden="true"></i> Filters`;
+      renderCards(profiles);
+    }
+
+    // Age gate
+    const ageGate = $("#ageGate");
+    const adultCheck = $("#adultCheck");
+    const enterBtn = $("#enterBtn");
+    const AGE_KEY = "herplans_age_gate_v1";
+
+    function openAgeGate(){
+      ageGate.classList.add("show");
+      document.body.style.overflow = "hidden";
+      adultCheck.checked = false;
+      enterBtn.disabled = true;
+      setTimeout(() => adultCheck.focus(), 50);
+    }
+    function closeAgeGate(){
+      ageGate.classList.remove("show");
+      document.body.style.overflow = "";
+    }
+    function setAgeGateAccepted(){
+      localStorage.setItem(AGE_KEY, JSON.stringify({
+        accepted: true,
+        ts: Date.now(),
+        jurisdiction: $("#jurisdiction").value
+      }));
+    }
+    function isAgeGateAccepted(){
+      try{
+        const v = JSON.parse(localStorage.getItem(AGE_KEY) || "null");
+        if(!v || !v.accepted) return false;
+        // 30 days
+        return (Date.now() - v.ts) < (30 * 24 * 60 * 60 * 1000);
+      }catch(e){ return false; }
+    }
+
+    adultCheck.addEventListener("change", () => enterBtn.disabled = !adultCheck.checked);
+    $("#leaveBtn").addEventListener("click", () => {
+      // "Leave site" — in a real product, redirect. Here: show blank state.
+      closeAgeGate();
+      document.querySelector("main").innerHTML = `
+        <div class="container">
+          <div class="hero-card" style="margin: 24px 0; text-align:center;">
+            <h1 style="font-size:34px; margin:0 0 10px;">You’ve chosen to leave.</h1>
+            <p style="margin:0 auto 16px; max-width:60ch;">HerPlans is adults-only. If you’re not 18+ or you do not agree to lawful, consent-first use, you should not proceed.</p>
+            <button class="btn btn-primary" type="button" id="reopen">Return to age gate</button>
+          </div>
+        </div>`;
+      setTimeout(() => {
+        const r = document.getElementById("reopen");
+        if(r) r.addEventListener("click", openAgeGate);
+      }, 0);
+      window.scrollTo(0,0);
+    });
+
+    enterBtn.addEventListener("click", () => {
+      setAgeGateAccepted();
+      closeAgeGate();
+    });
+
+    // Contact drawer
+    const contactDrawer = $("#contactDrawer");
+    function openContact(profileHandle){
+      if(!isAgeGateAccepted()){
+        openAgeGate();
+        return;
+      }
+      $("#contactSub").textContent = `To: ${profileHandle} — Your message will be relayed without sharing your direct contact info.`;
+      $("#alias").value = "";
+      $("#message").value = "";
+      contactDrawer.classList.add("show");
+      document.body.style.overflow = "hidden";
+      setTimeout(() => $("#alias").focus(), 50);
+    }
+    function closeContact(){
+      contactDrawer.classList.remove("show");
+      document.body.style.overflow = "";
+    }
+
+    // Report drawer
+    const reportDrawer = $("#reportDrawer");
+    function openReport(){
+      reportDrawer.classList.add("show");
+      document.body.style.overflow = "hidden";
+      setTimeout(() => $("#reportType").focus(), 50);
+    }
+    function closeReport(){
+      reportDrawer.classList.remove("show");
+      document.body.style.overflow = "";
+    }
+
+    // Governance page drawer
+    const pageDrawer = $("#pageDrawer");
+    function openPage(page){
+      const content = $("#pageContent");
+      const title = $("#pageTitle");
+      const sub = $("#pageSub");
+
+      const pages = {
+        terms: {
+          title: "Terms of Service (Summary)",
+          sub: "Lawful-use rules & enforcement.",
+          html: `
+            <h4>Overview</h4>
+            <p><strong>Adults only.</strong> You must be at least 18 years old (or legal adult age where you live) to access or use HerPlans.</p>
+            <p><strong>Prohibited:</strong> minors; non-consensual content; trafficking/exploitation; explicit imagery/sex acts; harassment; threats; illegal activity; doxxing; impersonation.</p>
+            <p><strong>Directory nature:</strong> HerPlans is a non-explicit directory. Profiles are intentionally minimal and editorial.</p>
+            <p><strong>Enforcement:</strong> We may remove content, restrict accounts, and preserve data where required. Reports are reviewed and escalated when appropriate.</p>
+            <p style="margin-top:10px; color: rgba(30,26,28,.62); font-size:12.5px;">Replace this summary with a full legal document and counsel review.</p>
+          `
+        },
+        privacy: {
+          title: "Privacy Policy (Summary)",
+          sub: "Discretion, minimization, and transparency.",
+          html: `
+            <h4>Data minimization</h4>
+            <p>We aim to collect the minimum data necessary to operate the directory and safety controls. Contact requests can be masked to reduce exposure.</p>
+            <h4>Safety logging</h4>
+            <p>We may log reports, enforcement actions, and related metadata for compliance, fraud prevention, and safety.</p>
+            <h4>Retention & access</h4>
+            <p>Retention periods depend on legal requirements and safety needs. Provide mechanisms for access/deletion where applicable.</p>
+            <p style="margin-top:10px; color: rgba(30,26,28,.62); font-size:12.5px;">Replace this summary with a complete, jurisdiction-specific privacy policy.</p>
+          `
+        },
+        moderation: {
+          title: "Moderation Standards (Summary)",
+          sub: "What’s allowed, what’s removed, how we handle reports.",
+          html: `
+            <h4>Allowed (non-exhaustive)</h4>
+            <p>Non-explicit profile text, general intent and availability, consent-first boundaries, and lawful-use aligned communication.</p>
+            <h4>Removed / restricted</h4>
+            <p>Explicit imagery; solicitation of illegal services; content involving or suggesting minors; coercion; threats; harassment; doxxing; non-consensual materials.</p>
+            <h4>Reporting</h4>
+            <p>Users can report profiles or messages. Priority triage is given to suspected exploitation, minors, or threats of harm.</p>
+            <p style="margin-top:10px; color: rgba(30,26,28,.62); font-size:12.5px;">Replace this summary with detailed operational policies and response SLAs.</p>
+          `
+        }
+      };
+
+      const p = pages[page] || pages.moderation;
+      title.textContent = p.title;
+      sub.textContent = p.sub;
+      content.innerHTML = p.html;
+
+      pageDrawer.classList.add("show");
+      document.body.style.overflow = "hidden";
+    }
+    function closePage(){
+      pageDrawer.classList.remove("show");
+      document.body.style.overflow = "";
+    }
+
+    // LE drawer
+    const leDrawer = $("#leDrawer");
+    function openLE(){
+      leDrawer.classList.add("show");
+      document.body.style.overflow = "hidden";
+    }
+    function closeLE(){
+      leDrawer.classList.remove("show");
+      document.body.style.overflow = "";
+    }
+
+    // Bindings
+    $("#openAgeGate").addEventListener("click", openAgeGate);
+    $("#openAgeGate2").addEventListener("click", openAgeGate);
+    $("#openAgeGate3").addEventListener("click", openAgeGate);
+    $("#filterBtn").addEventListener("click", toggleFilters);
+    $("#clearBtn").addEventListener("click", clearAll);
+    $("#searchInput").addEventListener("input", () => filtersOn ? renderCards(profiles.filter(p=>p.verified).filter(p=>{
+      const q = ($("#searchInput").value || "").trim().toLowerCase();
+      const hay = `${p.handle} ${p.city} ${p.intent} ${p.availability} ${p.chips.join(" ")} ${p.id}`.toLowerCase();
+      return hay.includes(q);
+    })) : applySearch());
+
+    $("#closeContact").addEventListener("click", closeContact);
+    $("#cancelSend").addEventListener("click", closeContact);
+    $("#sendRequest").addEventListener("click", () => {
+      const alias = ($("#alias").value || "").trim();
+      const msg = ($("#message").value || "").trim();
+      if(!alias || msg.length < 10){
+        alert("Please enter an alias and a message (at least 10 characters). Keep it non-explicit and lawful.");
+        return;
+      }
+      closeContact();
+      alert("Request sent (demo). Your direct contact info was not shared. Maintain consent-first, lawful communication.");
+    });
+    $("#quickReport").addEventListener("click", () => { closeContact(); openReport(); });
+    $("#viewPolicies").addEventListener("click", () => { closeContact(); openPage("terms"); });
+
+    $("#openReport").addEventListener("click", openReport);
+    $("#openReport2").addEventListener("click", () => { closeLE(); openReport(); });
+
+    $("#closeReport").addEventListener("click", closeReport);
+    $("#cancelReport").addEventListener("click", closeReport);
+    $("#submitReport").addEventListener("click", () => {
+      const details = ($("#reportText").value || "").trim();
+      if(details.length < 12){
+        alert("Please add a bit more detail so we can investigate (non-explicit, factual info).");
+        return;
+      }
+      closeReport();
+      alert("Report submitted (demo). Thank you for helping keep HerPlans safe and compliant.");
+    });
+
+    $("#openLE").addEventListener("click", openLE);
+    $("#openLE2").addEventListener("click", openLE);
+    $("#closeLE").addEventListener("click", closeLE);
+    $("#closeLE2").addEventListener("click", closeLE);
+
+    $("#openPolicies2").addEventListener("click", () => openPage("terms"));
+    $("#openPolicies3").addEventListener("click", () => openPage("privacy"));
+
+    $("#closePage").addEventListener("click", closePage);
+    $("#closePage2").addEventListener("click", closePage);
+    $("#copyLink").addEventListener("click", async () => {
+      try{
+        await navigator.clipboard.writeText(location.href.split("#")[0] + "#governance");
+        alert("Link copied (demo).");
+      }catch(e){
+        alert("Copy not available in this environment.");
+      }
+    });
+
+    // keyboard
+    document.addEventListener("keydown", (e) => {
+      const k = e.key.toLowerCase();
+      if((e.ctrlKey || e.metaKey) && k === "k"){
+        e.preventDefault();
+        $("#searchInput").focus();
+      }
+      if(k === "escape"){
+        [ageGate, contactDrawer, reportDrawer, pageDrawer, leDrawer].forEach(m => m.classList.remove("show"));
+        document.body.style.overflow = "";
+      }
+    });
+
+    // Click outside to close sheets/modals
+    function outsideClose(overlay, sheetSelector){
+      overlay.addEventListener("mousedown", (e) => {
+        const sheet = overlay.querySelector(sheetSelector);
+        if(!sheet) return;
+        if(e.target === overlay) {
+          overlay.classList.remove("show");
+          document.body.style.overflow = "";
+        }
+      });
+    }
+    outsideClose(contactDrawer, ".sheet");
+    outsideClose(reportDrawer, ".sheet");
+    outsideClose(pageDrawer, ".sheet");
+    outsideClose(leDrawer, ".sheet");
+    ageGate.addEventListener("mousedown", (e) => {
+      if(e.target === ageGate) return; // keep age gate strict: do not close by backdrop click
+    });
+
+    // init
+    renderCards(profiles);
+
+    // show age gate on first load if not accepted
+    window.addEventListener("load", () => {
+      if(!isAgeGateAccepted()){
+        openAgeGate();
+      }
+    });
+  </script>
+</body>
+</html>
